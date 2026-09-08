@@ -152,8 +152,6 @@ class ZplInstrumentationUartCapture(WestCommand):
                 elif (instr_bin_msg is None or instr_bin_msg) and INSTR_END_TAG in buff:
                     instr_bin_msg = False
                     tag_idx = buff.index(INSTR_END_TAG)
-                    if INSTR_START_TAG in buff[:tag_idx]:
-                        breakpoint()
                     f.write(buff[:tag_idx])
                     progress_bar.update(len(buff[:tag_idx]))
                     buff = buff[tag_idx + len(INSTR_END_TAG) :]
@@ -161,8 +159,6 @@ class ZplInstrumentationUartCapture(WestCommand):
                 elif len(buff) > len(INSTR_INIT_TAG):
                     if instr_bin_msg:
                         a = buff[: -len(INSTR_INIT_TAG)]
-                        if INSTR_END_TAG in a or INSTR_START_TAG in a:
-                            breakpoint()
                         f.write(a)
                         progress_bar.update(len(buff[: -len(INSTR_INIT_TAG)]))
                     elif instr_bin_msg is not None and len(buff) >= len(INSTR_INIT_TAG):
