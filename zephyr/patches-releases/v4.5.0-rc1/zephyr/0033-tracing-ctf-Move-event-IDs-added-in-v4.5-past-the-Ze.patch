@@ -1,0 +1,1505 @@
+From de2e79fa836a8400a344105da636e52bc1ce526d Mon Sep 17 00:00:00 2001
+From: Grzegorz Latosinski <glatosinski@antmicro.com>
+Date: Tue, 17 Nov 2026 00:39:58 +0100
+Subject: [PATCH 33/33] tracing: ctf: Move event IDs added in v4.5 past the
+ Zephelin range
+
+Zephyr v4.5 added stream 0 CTF events with IDs 0x104-0x185, which
+collide with Zephelin events 0x104-0x10A on the same stream and
+make the merged metadata invalid (duplicate event class IDs).
+
+Shift these IDs by 0x100 (to 0x204-0x285) in the event enum, the
+TSDL metadata and the trace viewer, keeping the IDs used by earlier
+Zephyr releases unchanged.
+
+Signed-off-by: Grzegorz Latosinski <glatosinski@antmicro.com>
+---
+ scripts/tracing/trace_viewer.py  |   4 +-
+ subsys/tracing/ctf/ctf_top.h     | 260 +++++++++++++++----------------
+ subsys/tracing/ctf/tsdl/metadata | 260 +++++++++++++++----------------
+ 3 files changed, 262 insertions(+), 262 deletions(-)
+
+diff --git a/scripts/tracing/trace_viewer.py b/scripts/tracing/trace_viewer.py
+index 2581c2b5ff5..369e67f8a1f 100755
+--- a/scripts/tracing/trace_viewer.py
++++ b/scripts/tracing/trace_viewer.py
+@@ -132,8 +132,8 @@ FALLBACK_EVENTS = {
+     0x1E: ("idle", []),
+     0x7F: ("thread_sleep_enter", [("timeout", "uint32_t")]),
+     0x80: ("thread_sleep_exit", [("timeout", "uint32_t"), ("ret", "int32_t")]),
+-    0x184: ("thread_sleep_ticks_enter", [("timeout", "uint32_t")]),
+-    0x185: ("thread_sleep_ticks_exit", [("timeout", "uint32_t"), ("ret", "int32_t")]),
++    0x284: ("thread_sleep_ticks_enter", [("timeout", "uint32_t")]),
++    0x285: ("thread_sleep_ticks_exit", [("timeout", "uint32_t"), ("ret", "int32_t")]),
+ }
+ 
+ 
+diff --git a/subsys/tracing/ctf/ctf_top.h b/subsys/tracing/ctf/ctf_top.h
+index ab12c5d10cc..a8eff638335 100644
+--- a/subsys/tracing/ctf/ctf_top.h
++++ b/subsys/tracing/ctf/ctf_top.h
+@@ -360,157 +360,157 @@ typedef enum {
+ 	CTF_EVENT_TIMER_EXPIRY_EXIT = 0x101,
+ 	CTF_EVENT_TIMER_STOP_FN_EXPIRY_ENTER = 0x102,
+ 	CTF_EVENT_TIMER_STOP_FN_EXPIRY_EXIT = 0x103,
+-	CTF_EVENT_SYS_INIT_ENTER = 0x104,
+-	CTF_EVENT_SYS_INIT_EXIT = 0x105,
++	CTF_EVENT_SYS_INIT_ENTER = 0x204,
++	CTF_EVENT_SYS_INIT_EXIT = 0x205,
+ 
+ 	/* Queue */
+-	CTF_EVENT_QUEUE_INIT = 0x106,
+-	CTF_EVENT_QUEUE_CANCEL_WAIT = 0x107,
+-	CTF_EVENT_QUEUE_QUEUE_INSERT_ENTER = 0x108,
+-	CTF_EVENT_QUEUE_QUEUE_INSERT_BLOCKING = 0x109,
+-	CTF_EVENT_QUEUE_QUEUE_INSERT_EXIT = 0x10A,
+-	CTF_EVENT_QUEUE_APPEND_ENTER = 0x10B,
+-	CTF_EVENT_QUEUE_APPEND_EXIT = 0x10C,
+-	CTF_EVENT_QUEUE_ALLOC_APPEND_ENTER = 0x10D,
+-	CTF_EVENT_QUEUE_ALLOC_APPEND_EXIT = 0x10E,
+-	CTF_EVENT_QUEUE_PREPEND_ENTER = 0x10F,
+-	CTF_EVENT_QUEUE_PREPEND_EXIT = 0x110,
+-	CTF_EVENT_QUEUE_ALLOC_PREPEND_ENTER = 0x111,
+-	CTF_EVENT_QUEUE_ALLOC_PREPEND_EXIT = 0x112,
+-	CTF_EVENT_QUEUE_INSERT_ENTER = 0x113,
+-	CTF_EVENT_QUEUE_INSERT_EXIT = 0x114,
+-	CTF_EVENT_QUEUE_APPEND_LIST_ENTER = 0x115,
+-	CTF_EVENT_QUEUE_APPEND_LIST_EXIT = 0x116,
+-	CTF_EVENT_QUEUE_MERGE_SLIST_ENTER = 0x117,
+-	CTF_EVENT_QUEUE_MERGE_SLIST_EXIT = 0x118,
+-	CTF_EVENT_QUEUE_GET_ENTER = 0x119,
+-	CTF_EVENT_QUEUE_GET_BLOCKING = 0x11A,
+-	CTF_EVENT_QUEUE_GET_EXIT = 0x11B,
+-	CTF_EVENT_QUEUE_REMOVE_ENTER = 0x11C,
+-	CTF_EVENT_QUEUE_REMOVE_EXIT = 0x11D,
+-	CTF_EVENT_QUEUE_UNIQUE_APPEND_ENTER = 0x11E,
+-	CTF_EVENT_QUEUE_UNIQUE_APPEND_EXIT = 0x11F,
+-	CTF_EVENT_QUEUE_PEEK_HEAD = 0x120,
+-	CTF_EVENT_QUEUE_PEEK_TAIL = 0x121,
++	CTF_EVENT_QUEUE_INIT = 0x206,
++	CTF_EVENT_QUEUE_CANCEL_WAIT = 0x207,
++	CTF_EVENT_QUEUE_QUEUE_INSERT_ENTER = 0x208,
++	CTF_EVENT_QUEUE_QUEUE_INSERT_BLOCKING = 0x209,
++	CTF_EVENT_QUEUE_QUEUE_INSERT_EXIT = 0x20A,
++	CTF_EVENT_QUEUE_APPEND_ENTER = 0x20B,
++	CTF_EVENT_QUEUE_APPEND_EXIT = 0x20C,
++	CTF_EVENT_QUEUE_ALLOC_APPEND_ENTER = 0x20D,
++	CTF_EVENT_QUEUE_ALLOC_APPEND_EXIT = 0x20E,
++	CTF_EVENT_QUEUE_PREPEND_ENTER = 0x20F,
++	CTF_EVENT_QUEUE_PREPEND_EXIT = 0x210,
++	CTF_EVENT_QUEUE_ALLOC_PREPEND_ENTER = 0x211,
++	CTF_EVENT_QUEUE_ALLOC_PREPEND_EXIT = 0x212,
++	CTF_EVENT_QUEUE_INSERT_ENTER = 0x213,
++	CTF_EVENT_QUEUE_INSERT_EXIT = 0x214,
++	CTF_EVENT_QUEUE_APPEND_LIST_ENTER = 0x215,
++	CTF_EVENT_QUEUE_APPEND_LIST_EXIT = 0x216,
++	CTF_EVENT_QUEUE_MERGE_SLIST_ENTER = 0x217,
++	CTF_EVENT_QUEUE_MERGE_SLIST_EXIT = 0x218,
++	CTF_EVENT_QUEUE_GET_ENTER = 0x219,
++	CTF_EVENT_QUEUE_GET_BLOCKING = 0x21A,
++	CTF_EVENT_QUEUE_GET_EXIT = 0x21B,
++	CTF_EVENT_QUEUE_REMOVE_ENTER = 0x21C,
++	CTF_EVENT_QUEUE_REMOVE_EXIT = 0x21D,
++	CTF_EVENT_QUEUE_UNIQUE_APPEND_ENTER = 0x21E,
++	CTF_EVENT_QUEUE_UNIQUE_APPEND_EXIT = 0x21F,
++	CTF_EVENT_QUEUE_PEEK_HEAD = 0x220,
++	CTF_EVENT_QUEUE_PEEK_TAIL = 0x221,
+ 
+ 	/* FIFO */
+-	CTF_EVENT_FIFO_INIT_ENTER = 0x122,
+-	CTF_EVENT_FIFO_INIT_EXIT = 0x123,
+-	CTF_EVENT_FIFO_CANCEL_WAIT_ENTER = 0x124,
+-	CTF_EVENT_FIFO_CANCEL_WAIT_EXIT = 0x125,
+-	CTF_EVENT_FIFO_PUT_ENTER = 0x126,
+-	CTF_EVENT_FIFO_PUT_EXIT = 0x127,
+-	CTF_EVENT_FIFO_ALLOC_PUT_ENTER = 0x128,
+-	CTF_EVENT_FIFO_ALLOC_PUT_EXIT = 0x129,
+-	CTF_EVENT_FIFO_PUT_LIST_ENTER = 0x12A,
+-	CTF_EVENT_FIFO_PUT_LIST_EXIT = 0x12B,
+-	CTF_EVENT_FIFO_PUT_SLIST_ENTER = 0x12C,
+-	CTF_EVENT_FIFO_PUT_SLIST_EXIT = 0x12D,
+-	CTF_EVENT_FIFO_GET_ENTER = 0x12E,
+-	CTF_EVENT_FIFO_GET_EXIT = 0x12F,
+-	CTF_EVENT_FIFO_PEEK_HEAD_ENTER = 0x130,
+-	CTF_EVENT_FIFO_PEEK_HEAD_EXIT = 0x131,
+-	CTF_EVENT_FIFO_PEEK_TAIL_ENTER = 0x132,
+-	CTF_EVENT_FIFO_PEEK_TAIL_EXIT = 0x133,
++	CTF_EVENT_FIFO_INIT_ENTER = 0x222,
++	CTF_EVENT_FIFO_INIT_EXIT = 0x223,
++	CTF_EVENT_FIFO_CANCEL_WAIT_ENTER = 0x224,
++	CTF_EVENT_FIFO_CANCEL_WAIT_EXIT = 0x225,
++	CTF_EVENT_FIFO_PUT_ENTER = 0x226,
++	CTF_EVENT_FIFO_PUT_EXIT = 0x227,
++	CTF_EVENT_FIFO_ALLOC_PUT_ENTER = 0x228,
++	CTF_EVENT_FIFO_ALLOC_PUT_EXIT = 0x229,
++	CTF_EVENT_FIFO_PUT_LIST_ENTER = 0x22A,
++	CTF_EVENT_FIFO_PUT_LIST_EXIT = 0x22B,
++	CTF_EVENT_FIFO_PUT_SLIST_ENTER = 0x22C,
++	CTF_EVENT_FIFO_PUT_SLIST_EXIT = 0x22D,
++	CTF_EVENT_FIFO_GET_ENTER = 0x22E,
++	CTF_EVENT_FIFO_GET_EXIT = 0x22F,
++	CTF_EVENT_FIFO_PEEK_HEAD_ENTER = 0x230,
++	CTF_EVENT_FIFO_PEEK_HEAD_EXIT = 0x231,
++	CTF_EVENT_FIFO_PEEK_TAIL_ENTER = 0x232,
++	CTF_EVENT_FIFO_PEEK_TAIL_EXIT = 0x233,
+ 
+ 	/* LIFO */
+-	CTF_EVENT_LIFO_INIT_ENTER = 0x134,
+-	CTF_EVENT_LIFO_INIT_EXIT = 0x135,
+-	CTF_EVENT_LIFO_PUT_ENTER = 0x136,
+-	CTF_EVENT_LIFO_PUT_EXIT = 0x137,
+-	CTF_EVENT_LIFO_ALLOC_PUT_ENTER = 0x138,
+-	CTF_EVENT_LIFO_ALLOC_PUT_EXIT = 0x139,
+-	CTF_EVENT_LIFO_GET_ENTER = 0x13A,
+-	CTF_EVENT_LIFO_GET_EXIT = 0x13B,
++	CTF_EVENT_LIFO_INIT_ENTER = 0x234,
++	CTF_EVENT_LIFO_INIT_EXIT = 0x235,
++	CTF_EVENT_LIFO_PUT_ENTER = 0x236,
++	CTF_EVENT_LIFO_PUT_EXIT = 0x237,
++	CTF_EVENT_LIFO_ALLOC_PUT_ENTER = 0x238,
++	CTF_EVENT_LIFO_ALLOC_PUT_EXIT = 0x239,
++	CTF_EVENT_LIFO_GET_ENTER = 0x23A,
++	CTF_EVENT_LIFO_GET_EXIT = 0x23B,
+ 
+ 	/* Stack */
+-	CTF_EVENT_STACK_INIT = 0x13C,
+-	CTF_EVENT_STACK_ALLOC_INIT_ENTER = 0x13D,
+-	CTF_EVENT_STACK_ALLOC_INIT_EXIT = 0x13E,
+-	CTF_EVENT_STACK_CLEANUP_ENTER = 0x13F,
+-	CTF_EVENT_STACK_CLEANUP_EXIT = 0x140,
+-	CTF_EVENT_STACK_PUSH_ENTER = 0x141,
+-	CTF_EVENT_STACK_PUSH_EXIT = 0x142,
+-	CTF_EVENT_STACK_POP_ENTER = 0x143,
+-	CTF_EVENT_STACK_POP_BLOCKING = 0x144,
+-	CTF_EVENT_STACK_POP_EXIT = 0x145,
++	CTF_EVENT_STACK_INIT = 0x23C,
++	CTF_EVENT_STACK_ALLOC_INIT_ENTER = 0x23D,
++	CTF_EVENT_STACK_ALLOC_INIT_EXIT = 0x23E,
++	CTF_EVENT_STACK_CLEANUP_ENTER = 0x23F,
++	CTF_EVENT_STACK_CLEANUP_EXIT = 0x240,
++	CTF_EVENT_STACK_PUSH_ENTER = 0x241,
++	CTF_EVENT_STACK_PUSH_EXIT = 0x242,
++	CTF_EVENT_STACK_POP_ENTER = 0x243,
++	CTF_EVENT_STACK_POP_BLOCKING = 0x244,
++	CTF_EVENT_STACK_POP_EXIT = 0x245,
+ 
+ 	/* Heap */
+-	CTF_EVENT_HEAP_INIT = 0x146,
+-	CTF_EVENT_HEAP_ALIGNED_ALLOC_ENTER = 0x147,
+-	CTF_EVENT_HEAP_ALLOC_HELPER_BLOCKING = 0x148,
+-	CTF_EVENT_HEAP_ALIGNED_ALLOC_EXIT = 0x149,
+-	CTF_EVENT_HEAP_ALLOC_ENTER = 0x14A,
+-	CTF_EVENT_HEAP_ALLOC_EXIT = 0x14B,
+-	CTF_EVENT_HEAP_CALLOC_ENTER = 0x14C,
+-	CTF_EVENT_HEAP_CALLOC_EXIT = 0x14D,
+-	CTF_EVENT_HEAP_FREE = 0x14E,
+-	CTF_EVENT_HEAP_REALLOC_ENTER = 0x14F,
+-	CTF_EVENT_HEAP_REALLOC_EXIT = 0x150,
++	CTF_EVENT_HEAP_INIT = 0x246,
++	CTF_EVENT_HEAP_ALIGNED_ALLOC_ENTER = 0x247,
++	CTF_EVENT_HEAP_ALLOC_HELPER_BLOCKING = 0x248,
++	CTF_EVENT_HEAP_ALIGNED_ALLOC_EXIT = 0x249,
++	CTF_EVENT_HEAP_ALLOC_ENTER = 0x24A,
++	CTF_EVENT_HEAP_ALLOC_EXIT = 0x24B,
++	CTF_EVENT_HEAP_CALLOC_ENTER = 0x24C,
++	CTF_EVENT_HEAP_CALLOC_EXIT = 0x24D,
++	CTF_EVENT_HEAP_FREE = 0x24E,
++	CTF_EVENT_HEAP_REALLOC_ENTER = 0x24F,
++	CTF_EVENT_HEAP_REALLOC_EXIT = 0x250,
+ 
+ 	/* System heap */
+-	CTF_EVENT_HEAP_SYS_K_ALIGNED_ALLOC_ENTER = 0x151,
+-	CTF_EVENT_HEAP_SYS_K_ALIGNED_ALLOC_EXIT = 0x152,
+-	CTF_EVENT_HEAP_SYS_K_MALLOC_ENTER = 0x153,
+-	CTF_EVENT_HEAP_SYS_K_MALLOC_EXIT = 0x154,
+-	CTF_EVENT_HEAP_SYS_K_CALLOC_ENTER = 0x155,
+-	CTF_EVENT_HEAP_SYS_K_CALLOC_EXIT = 0x156,
+-	CTF_EVENT_HEAP_SYS_K_FREE_ENTER = 0x157,
+-	CTF_EVENT_HEAP_SYS_K_FREE_EXIT = 0x158,
+-	CTF_EVENT_HEAP_SYS_K_REALLOC_ENTER = 0x159,
+-	CTF_EVENT_HEAP_SYS_K_REALLOC_EXIT = 0x15A,
++	CTF_EVENT_HEAP_SYS_K_ALIGNED_ALLOC_ENTER = 0x251,
++	CTF_EVENT_HEAP_SYS_K_ALIGNED_ALLOC_EXIT = 0x252,
++	CTF_EVENT_HEAP_SYS_K_MALLOC_ENTER = 0x253,
++	CTF_EVENT_HEAP_SYS_K_MALLOC_EXIT = 0x254,
++	CTF_EVENT_HEAP_SYS_K_CALLOC_ENTER = 0x255,
++	CTF_EVENT_HEAP_SYS_K_CALLOC_EXIT = 0x256,
++	CTF_EVENT_HEAP_SYS_K_FREE_ENTER = 0x257,
++	CTF_EVENT_HEAP_SYS_K_FREE_EXIT = 0x258,
++	CTF_EVENT_HEAP_SYS_K_REALLOC_ENTER = 0x259,
++	CTF_EVENT_HEAP_SYS_K_REALLOC_EXIT = 0x25A,
+ 
+ 	/* Pipe */
+-	CTF_EVENT_PIPE_INIT = 0x15B,
+-	CTF_EVENT_PIPE_RESET_ENTER = 0x15C,
+-	CTF_EVENT_PIPE_RESET_EXIT = 0x15D,
+-	CTF_EVENT_PIPE_CLOSE_ENTER = 0x15E,
+-	CTF_EVENT_PIPE_CLOSE_EXIT = 0x15F,
+-	CTF_EVENT_PIPE_WRITE_ENTER = 0x160,
+-	CTF_EVENT_PIPE_WRITE_BLOCKING = 0x161,
+-	CTF_EVENT_PIPE_WRITE_EXIT = 0x162,
+-	CTF_EVENT_PIPE_READ_ENTER = 0x163,
+-	CTF_EVENT_PIPE_READ_BLOCKING = 0x164,
+-	CTF_EVENT_PIPE_READ_EXIT = 0x165,
++	CTF_EVENT_PIPE_INIT = 0x25B,
++	CTF_EVENT_PIPE_RESET_ENTER = 0x25C,
++	CTF_EVENT_PIPE_RESET_EXIT = 0x25D,
++	CTF_EVENT_PIPE_CLOSE_ENTER = 0x25E,
++	CTF_EVENT_PIPE_CLOSE_EXIT = 0x25F,
++	CTF_EVENT_PIPE_WRITE_ENTER = 0x260,
++	CTF_EVENT_PIPE_WRITE_BLOCKING = 0x261,
++	CTF_EVENT_PIPE_WRITE_EXIT = 0x262,
++	CTF_EVENT_PIPE_READ_ENTER = 0x263,
++	CTF_EVENT_PIPE_READ_BLOCKING = 0x264,
++	CTF_EVENT_PIPE_READ_EXIT = 0x265,
+ 
+ 	/* RTIO */
+-	CTF_EVENT_RTIO_SUBMIT_ENTER = 0x166,
+-	CTF_EVENT_RTIO_SUBMIT_EXIT = 0x167,
+-	CTF_EVENT_RTIO_SQE_ACQUIRE_ENTER = 0x168,
+-	CTF_EVENT_RTIO_SQE_ACQUIRE_EXIT = 0x169,
+-	CTF_EVENT_RTIO_SQE_CANCEL = 0x16A,
+-	CTF_EVENT_RTIO_CQE_SUBMIT_ENTER = 0x16B,
+-	CTF_EVENT_RTIO_CQE_SUBMIT_EXIT = 0x16C,
+-	CTF_EVENT_RTIO_CQE_ACQUIRE_ENTER = 0x16D,
+-	CTF_EVENT_RTIO_CQE_ACQUIRE_EXIT = 0x16E,
+-	CTF_EVENT_RTIO_CQE_RELEASE = 0x16F,
+-	CTF_EVENT_RTIO_CQE_CONSUME_ENTER = 0x170,
+-	CTF_EVENT_RTIO_CQE_CONSUME_EXIT = 0x171,
+-	CTF_EVENT_RTIO_TXN_NEXT_ENTER = 0x172,
+-	CTF_EVENT_RTIO_TXN_NEXT_EXIT = 0x173,
+-	CTF_EVENT_RTIO_CHAIN_NEXT_ENTER = 0x174,
+-	CTF_EVENT_RTIO_CHAIN_NEXT_EXIT = 0x175,
++	CTF_EVENT_RTIO_SUBMIT_ENTER = 0x266,
++	CTF_EVENT_RTIO_SUBMIT_EXIT = 0x267,
++	CTF_EVENT_RTIO_SQE_ACQUIRE_ENTER = 0x268,
++	CTF_EVENT_RTIO_SQE_ACQUIRE_EXIT = 0x269,
++	CTF_EVENT_RTIO_SQE_CANCEL = 0x26A,
++	CTF_EVENT_RTIO_CQE_SUBMIT_ENTER = 0x26B,
++	CTF_EVENT_RTIO_CQE_SUBMIT_EXIT = 0x26C,
++	CTF_EVENT_RTIO_CQE_ACQUIRE_ENTER = 0x26D,
++	CTF_EVENT_RTIO_CQE_ACQUIRE_EXIT = 0x26E,
++	CTF_EVENT_RTIO_CQE_RELEASE = 0x26F,
++	CTF_EVENT_RTIO_CQE_CONSUME_ENTER = 0x270,
++	CTF_EVENT_RTIO_CQE_CONSUME_EXIT = 0x271,
++	CTF_EVENT_RTIO_TXN_NEXT_ENTER = 0x272,
++	CTF_EVENT_RTIO_TXN_NEXT_EXIT = 0x273,
++	CTF_EVENT_RTIO_CHAIN_NEXT_ENTER = 0x274,
++	CTF_EVENT_RTIO_CHAIN_NEXT_EXIT = 0x275,
+ 
+ 	/* PM device runtime */
+-	CTF_EVENT_PM_DEVICE_RUNTIME_GET_ENTER = 0x176,
+-	CTF_EVENT_PM_DEVICE_RUNTIME_GET_EXIT = 0x177,
+-	CTF_EVENT_PM_DEVICE_RUNTIME_PUT_ENTER = 0x178,
+-	CTF_EVENT_PM_DEVICE_RUNTIME_PUT_EXIT = 0x179,
+-	CTF_EVENT_PM_DEVICE_RUNTIME_PUT_ASYNC_ENTER = 0x17A,
+-	CTF_EVENT_PM_DEVICE_RUNTIME_PUT_ASYNC_EXIT = 0x17B,
+-	CTF_EVENT_PM_DEVICE_RUNTIME_ENABLE_ENTER = 0x17C,
+-	CTF_EVENT_PM_DEVICE_RUNTIME_ENABLE_EXIT = 0x17D,
+-	CTF_EVENT_PM_DEVICE_RUNTIME_DISABLE_ENTER = 0x17E,
+-	CTF_EVENT_PM_DEVICE_RUNTIME_DISABLE_EXIT = 0x17F,
++	CTF_EVENT_PM_DEVICE_RUNTIME_GET_ENTER = 0x276,
++	CTF_EVENT_PM_DEVICE_RUNTIME_GET_EXIT = 0x277,
++	CTF_EVENT_PM_DEVICE_RUNTIME_PUT_ENTER = 0x278,
++	CTF_EVENT_PM_DEVICE_RUNTIME_PUT_EXIT = 0x279,
++	CTF_EVENT_PM_DEVICE_RUNTIME_PUT_ASYNC_ENTER = 0x27A,
++	CTF_EVENT_PM_DEVICE_RUNTIME_PUT_ASYNC_EXIT = 0x27B,
++	CTF_EVENT_PM_DEVICE_RUNTIME_ENABLE_ENTER = 0x27C,
++	CTF_EVENT_PM_DEVICE_RUNTIME_ENABLE_EXIT = 0x27D,
++	CTF_EVENT_PM_DEVICE_RUNTIME_DISABLE_ENTER = 0x27E,
++	CTF_EVENT_PM_DEVICE_RUNTIME_DISABLE_EXIT = 0x27F,
+ 
+ 	/* PM system */
+-	CTF_EVENT_PM_SYSTEM_SUSPEND_ENTER = 0x180,
+-	CTF_EVENT_PM_SYSTEM_SUSPEND_EXIT = 0x181,
++	CTF_EVENT_PM_SYSTEM_SUSPEND_ENTER = 0x280,
++	CTF_EVENT_PM_SYSTEM_SUSPEND_EXIT = 0x281,
+ 	/* Syscall */
+-	CTF_EVENT_SYSCALL_ENTER = 0x182,
+-	CTF_EVENT_SYSCALL_EXIT = 0x183,
+-	CTF_EVENT_THREAD_SLEEP_TICKS_ENTER = 0x184,
+-	CTF_EVENT_THREAD_SLEEP_TICKS_EXIT = 0x185,
++	CTF_EVENT_SYSCALL_ENTER = 0x282,
++	CTF_EVENT_SYSCALL_EXIT = 0x283,
++	CTF_EVENT_THREAD_SLEEP_TICKS_ENTER = 0x284,
++	CTF_EVENT_THREAD_SLEEP_TICKS_EXIT = 0x285,
+ 
+ } ctf_event_t;
+ 
+diff --git a/subsys/tracing/ctf/tsdl/metadata b/subsys/tracing/ctf/tsdl/metadata
+index 995c5a0b192..9bfd26d7f31 100644
+--- a/subsys/tracing/ctf/tsdl/metadata
++++ b/subsys/tracing/ctf/tsdl/metadata
+@@ -2742,7 +2742,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = sys_init_enter;
+-	id = 0x104;
++	id = 0x204;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		ctf_bounded_string_t name[20];
+@@ -2754,7 +2754,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = sys_init_exit;
+-	id = 0x105;
++	id = 0x205;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		ctf_bounded_string_t name[20];
+@@ -2767,7 +2767,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_init;
+-	id = 0x106;
++	id = 0x206;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2777,7 +2777,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_cancel_wait;
+-	id = 0x107;
++	id = 0x207;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2787,7 +2787,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_queue_insert_enter;
+-	id = 0x108;
++	id = 0x208;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2798,7 +2798,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_queue_insert_blocking;
+-	id = 0x109;
++	id = 0x209;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2810,7 +2810,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_queue_insert_exit;
+-	id = 0x10A;
++	id = 0x20A;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2822,7 +2822,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_append_enter;
+-	id = 0x10B;
++	id = 0x20B;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2832,7 +2832,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_append_exit;
+-	id = 0x10C;
++	id = 0x20C;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2842,7 +2842,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_alloc_append_enter;
+-	id = 0x10D;
++	id = 0x20D;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2852,7 +2852,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_alloc_append_exit;
+-	id = 0x10E;
++	id = 0x20E;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2863,7 +2863,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_prepend_enter;
+-	id = 0x10F;
++	id = 0x20F;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2873,7 +2873,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_prepend_exit;
+-	id = 0x110;
++	id = 0x210;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2883,7 +2883,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_alloc_prepend_enter;
+-	id = 0x111;
++	id = 0x211;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2893,7 +2893,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_alloc_prepend_exit;
+-	id = 0x112;
++	id = 0x212;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2904,7 +2904,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_insert_enter;
+-	id = 0x113;
++	id = 0x213;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2914,7 +2914,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_insert_exit;
+-	id = 0x114;
++	id = 0x214;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2924,7 +2924,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_append_list_enter;
+-	id = 0x115;
++	id = 0x215;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2934,7 +2934,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_append_list_exit;
+-	id = 0x116;
++	id = 0x216;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2945,7 +2945,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_merge_slist_enter;
+-	id = 0x117;
++	id = 0x217;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2955,7 +2955,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_merge_slist_exit;
+-	id = 0x118;
++	id = 0x218;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2966,7 +2966,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_get_enter;
+-	id = 0x119;
++	id = 0x219;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2977,7 +2977,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_get_blocking;
+-	id = 0x11A;
++	id = 0x21A;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -2988,7 +2988,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_get_exit;
+-	id = 0x11B;
++	id = 0x21B;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3000,7 +3000,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_remove_enter;
+-	id = 0x11C;
++	id = 0x21C;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3010,7 +3010,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_remove_exit;
+-	id = 0x11D;
++	id = 0x21D;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3021,7 +3021,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_unique_append_enter;
+-	id = 0x11E;
++	id = 0x21E;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3031,7 +3031,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_unique_append_exit;
+-	id = 0x11F;
++	id = 0x21F;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3042,7 +3042,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_peek_head;
+-	id = 0x120;
++	id = 0x220;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3053,7 +3053,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = queue_peek_tail;
+-	id = 0x121;
++	id = 0x221;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3064,7 +3064,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_init_enter;
+-	id = 0x122;
++	id = 0x222;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3074,7 +3074,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_init_exit;
+-	id = 0x123;
++	id = 0x223;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3084,7 +3084,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_cancel_wait_enter;
+-	id = 0x124;
++	id = 0x224;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3094,7 +3094,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_cancel_wait_exit;
+-	id = 0x125;
++	id = 0x225;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3104,7 +3104,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_put_enter;
+-	id = 0x126;
++	id = 0x226;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3115,7 +3115,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_put_exit;
+-	id = 0x127;
++	id = 0x227;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3126,7 +3126,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_alloc_put_enter;
+-	id = 0x128;
++	id = 0x228;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3137,7 +3137,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_alloc_put_exit;
+-	id = 0x129;
++	id = 0x229;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3149,7 +3149,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_put_list_enter;
+-	id = 0x12A;
++	id = 0x22A;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3161,7 +3161,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_put_list_exit;
+-	id = 0x12B;
++	id = 0x22B;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3173,7 +3173,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_put_slist_enter;
+-	id = 0x12C;
++	id = 0x22C;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3184,7 +3184,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_put_slist_exit;
+-	id = 0x12D;
++	id = 0x22D;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3195,7 +3195,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_get_enter;
+-	id = 0x12E;
++	id = 0x22E;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3206,7 +3206,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_get_exit;
+-	id = 0x12F;
++	id = 0x22F;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3218,7 +3218,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_peek_head_enter;
+-	id = 0x130;
++	id = 0x230;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3228,7 +3228,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_peek_head_exit;
+-	id = 0x131;
++	id = 0x231;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3239,7 +3239,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_peek_tail_enter;
+-	id = 0x132;
++	id = 0x232;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3249,7 +3249,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = fifo_peek_tail_exit;
+-	id = 0x133;
++	id = 0x233;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3260,7 +3260,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = lifo_init_enter;
+-	id = 0x134;
++	id = 0x234;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3270,7 +3270,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = lifo_init_exit;
+-	id = 0x135;
++	id = 0x235;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3280,7 +3280,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = lifo_put_enter;
+-	id = 0x136;
++	id = 0x236;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3291,7 +3291,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = lifo_put_exit;
+-	id = 0x137;
++	id = 0x237;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3302,7 +3302,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = lifo_alloc_put_enter;
+-	id = 0x138;
++	id = 0x238;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3313,7 +3313,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = lifo_alloc_put_exit;
+-	id = 0x139;
++	id = 0x239;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3325,7 +3325,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = lifo_get_enter;
+-	id = 0x13A;
++	id = 0x23A;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3336,7 +3336,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = lifo_get_exit;
+-	id = 0x13B;
++	id = 0x23B;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3348,7 +3348,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = stack_init;
+-	id = 0x13C;
++	id = 0x23C;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3358,7 +3358,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = stack_alloc_init_enter;
+-	id = 0x13D;
++	id = 0x23D;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3368,7 +3368,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = stack_alloc_init_exit;
+-	id = 0x13E;
++	id = 0x23E;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3379,7 +3379,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = stack_cleanup_enter;
+-	id = 0x13F;
++	id = 0x23F;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3389,7 +3389,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = stack_cleanup_exit;
+-	id = 0x140;
++	id = 0x240;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3400,7 +3400,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = stack_push_enter;
+-	id = 0x141;
++	id = 0x241;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3410,7 +3410,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = stack_push_exit;
+-	id = 0x142;
++	id = 0x242;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3421,7 +3421,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = stack_pop_enter;
+-	id = 0x143;
++	id = 0x243;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3432,7 +3432,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = stack_pop_blocking;
+-	id = 0x144;
++	id = 0x244;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3443,7 +3443,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = stack_pop_exit;
+-	id = 0x145;
++	id = 0x245;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3455,7 +3455,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_init;
+-	id = 0x146;
++	id = 0x246;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3465,7 +3465,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_aligned_alloc_enter;
+-	id = 0x147;
++	id = 0x247;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3476,7 +3476,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_alloc_helper_blocking;
+-	id = 0x148;
++	id = 0x248;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3487,7 +3487,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_aligned_alloc_exit;
+-	id = 0x149;
++	id = 0x249;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3499,7 +3499,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_alloc_enter;
+-	id = 0x14A;
++	id = 0x24A;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3510,7 +3510,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_alloc_exit;
+-	id = 0x14B;
++	id = 0x24B;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3522,7 +3522,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_calloc_enter;
+-	id = 0x14C;
++	id = 0x24C;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3533,7 +3533,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_calloc_exit;
+-	id = 0x14D;
++	id = 0x24D;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3545,7 +3545,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_free;
+-	id = 0x14E;
++	id = 0x24E;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3555,7 +3555,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_realloc_enter;
+-	id = 0x14F;
++	id = 0x24F;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3568,7 +3568,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_realloc_exit;
+-	id = 0x150;
++	id = 0x250;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3582,7 +3582,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_sys_k_aligned_alloc_enter;
+-	id = 0x151;
++	id = 0x251;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3592,7 +3592,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_sys_k_aligned_alloc_exit;
+-	id = 0x152;
++	id = 0x252;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3603,7 +3603,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_sys_k_malloc_enter;
+-	id = 0x153;
++	id = 0x253;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3613,7 +3613,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_sys_k_malloc_exit;
+-	id = 0x154;
++	id = 0x254;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3624,7 +3624,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_sys_k_calloc_enter;
+-	id = 0x155;
++	id = 0x255;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3634,7 +3634,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_sys_k_calloc_exit;
+-	id = 0x156;
++	id = 0x256;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3645,7 +3645,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_sys_k_free_enter;
+-	id = 0x157;
++	id = 0x257;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3656,7 +3656,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_sys_k_free_exit;
+-	id = 0x158;
++	id = 0x258;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3667,7 +3667,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_sys_k_realloc_enter;
+-	id = 0x159;
++	id = 0x259;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3678,7 +3678,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = heap_sys_k_realloc_exit;
+-	id = 0x15A;
++	id = 0x25A;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3690,7 +3690,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pipe_init;
+-	id = 0x15B;
++	id = 0x25B;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3702,7 +3702,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pipe_reset_enter;
+-	id = 0x15C;
++	id = 0x25C;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3712,7 +3712,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pipe_reset_exit;
+-	id = 0x15D;
++	id = 0x25D;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3722,7 +3722,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pipe_close_enter;
+-	id = 0x15E;
++	id = 0x25E;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3732,7 +3732,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pipe_close_exit;
+-	id = 0x15F;
++	id = 0x25F;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3742,7 +3742,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pipe_write_enter;
+-	id = 0x160;
++	id = 0x260;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3755,7 +3755,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pipe_write_blocking;
+-	id = 0x161;
++	id = 0x261;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3766,7 +3766,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pipe_write_exit;
+-	id = 0x162;
++	id = 0x262;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3777,7 +3777,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pipe_read_enter;
+-	id = 0x163;
++	id = 0x263;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3790,7 +3790,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pipe_read_blocking;
+-	id = 0x164;
++	id = 0x264;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3801,7 +3801,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pipe_read_exit;
+-	id = 0x165;
++	id = 0x265;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3812,7 +3812,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_submit_enter;
+-	id = 0x166;
++	id = 0x266;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3823,7 +3823,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_submit_exit;
+-	id = 0x167;
++	id = 0x267;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3833,7 +3833,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_sqe_acquire_enter;
+-	id = 0x168;
++	id = 0x268;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3843,7 +3843,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_sqe_acquire_exit;
+-	id = 0x169;
++	id = 0x269;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3854,7 +3854,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_sqe_cancel;
+-	id = 0x16A;
++	id = 0x26A;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3864,7 +3864,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_cqe_submit_enter;
+-	id = 0x16B;
++	id = 0x26B;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3876,7 +3876,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_cqe_submit_exit;
+-	id = 0x16C;
++	id = 0x26C;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3886,7 +3886,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_cqe_acquire_enter;
+-	id = 0x16D;
++	id = 0x26D;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3896,7 +3896,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_cqe_acquire_exit;
+-	id = 0x16E;
++	id = 0x26E;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3907,7 +3907,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_cqe_release;
+-	id = 0x16F;
++	id = 0x26F;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3918,7 +3918,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_cqe_consume_enter;
+-	id = 0x170;
++	id = 0x270;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3928,7 +3928,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_cqe_consume_exit;
+-	id = 0x171;
++	id = 0x271;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3939,7 +3939,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_txn_next_enter;
+-	id = 0x172;
++	id = 0x272;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3950,7 +3950,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_txn_next_exit;
+-	id = 0x173;
++	id = 0x273;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3961,7 +3961,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_chain_next_enter;
+-	id = 0x174;
++	id = 0x274;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3972,7 +3972,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = rtio_chain_next_exit;
+-	id = 0x175;
++	id = 0x275;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3983,7 +3983,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pm_device_runtime_get_enter;
+-	id = 0x176;
++	id = 0x276;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -3993,7 +3993,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pm_device_runtime_get_exit;
+-	id = 0x177;
++	id = 0x277;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -4004,7 +4004,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pm_device_runtime_put_enter;
+-	id = 0x178;
++	id = 0x278;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -4014,7 +4014,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pm_device_runtime_put_exit;
+-	id = 0x179;
++	id = 0x279;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -4025,7 +4025,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pm_device_runtime_put_async_enter;
+-	id = 0x17A;
++	id = 0x27A;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -4036,7 +4036,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pm_device_runtime_put_async_exit;
+-	id = 0x17B;
++	id = 0x27B;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -4048,7 +4048,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pm_device_runtime_enable_enter;
+-	id = 0x17C;
++	id = 0x27C;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -4058,7 +4058,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pm_device_runtime_enable_exit;
+-	id = 0x17D;
++	id = 0x27D;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -4069,7 +4069,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pm_device_runtime_disable_enter;
+-	id = 0x17E;
++	id = 0x27E;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -4079,7 +4079,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pm_device_runtime_disable_exit;
+-	id = 0x17F;
++	id = 0x27F;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -4090,7 +4090,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pm_system_suspend_enter;
+-	id = 0x180;
++	id = 0x280;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		int32_t ticks;
+@@ -4100,7 +4100,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = pm_system_suspend_exit;
+-	id = 0x181;
++	id = 0x281;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		int32_t ticks;
+@@ -4111,7 +4111,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = syscall_enter;
+-	id = 0x182;
++	id = 0x282;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -4122,7 +4122,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = syscall_exit;
+-	id = 0x183;
++	id = 0x283;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t id;
+@@ -4132,7 +4132,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = thread_sleep_ticks_enter;
+-	id = 0x184;
++	id = 0x284;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t timeout;
+@@ -4142,7 +4142,7 @@ event {
+ event {
+ 	stream_id = 0;
+ 	name = thread_sleep_ticks_exit;
+-	id = 0x185;
++	id = 0x285;
+ 	fields := struct {
+ 		uint8_t cpu_id;
+ 		uint32_t timeout;
+-- 
+2.54.0
+

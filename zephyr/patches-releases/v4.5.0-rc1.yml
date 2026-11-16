@@ -252,6 +252,12 @@ patches:
   module: zephyr
   path: zephyr/0032-tracing-usb-Add-double-buffering-for-pipelined-trans.patch
   sha256sum: 2936327cace3e6dbceb95430a473eed9ade2e2be3dab395fa745f88941b76543
+- author: Grzegorz Latosinski
+  date: '2026-11-17'
+  email: glatosinski@antmicro.com
+  module: zephyr
+  path: zephyr/0033-tracing-ctf-Move-event-IDs-added-in-v4.5-past-the-Ze.patch
+  sha256sum: cb51faf2aa683f26bc1f60934c776ed713302d9dbb77e39443a5b00faf8d1a05
 - author: Maciej Torhan
   date: '2025-06-04'
   email: mtorhan@antmicro.com
