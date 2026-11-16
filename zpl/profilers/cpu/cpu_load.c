@@ -9,7 +9,15 @@
 #include <zpl/cpu_load_event.h>
 
 #include <zephyr/kernel.h>
+/*
+ * Moved from debug/ to sys/ in Zephyr v4.5. Older releases also have an
+ * unrelated sys/cpu_load.h (CPU load metric), so check for debug/ first.
+ */
+#if __has_include(<zephyr/debug/cpu_load.h>)
 #include <zephyr/debug/cpu_load.h>
+#else
+#include <zephyr/sys/cpu_load.h>
+#endif
 #include <zephyr/tracing/tracing_format.h>
 
 #include <zpl/time.h>
