@@ -7,7 +7,9 @@ sample:
   description: Hello World TensorFlow instrumentation sample
   name: hello world tensorflow instrumentation
 common:
-  tags: tensorflow profiling
+  tags:
+    - tensorflow
+    - profiling
   platform_exclude:
     - mpfs_icicle/polarfire/u54/smp
   modules:
