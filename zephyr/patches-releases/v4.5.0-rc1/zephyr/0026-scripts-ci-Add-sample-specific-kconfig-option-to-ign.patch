@@ -1,0 +1,25 @@
+From a6cb80ee67894dac5ccecfdd9886c11233f9115a Mon Sep 17 00:00:00 2001
+From: Jedrzej Czykier <jczykier@antmicro.com>
+Date: Tue, 31 Mar 2026 09:54:08 +0200
+Subject: [PATCH 26/32] scripts: ci: Add sample specific kconfig option to
+ ignore list
+
+---
+ scripts/ci/undef_kconfig_allowlist.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/scripts/ci/undef_kconfig_allowlist.txt b/scripts/ci/undef_kconfig_allowlist.txt
+index 7e1ab3408b0..31620ade4e7 100644
+--- a/scripts/ci/undef_kconfig_allowlist.txt
++++ b/scripts/ci/undef_kconfig_allowlist.txt
+@@ -185,6 +185,7 @@ ZPL_SAMPLE_TFLM_BUFFER_SIZE
+ ZPL_SAMPLE_TVM_QUANTIZED_MODEL
+ ZPL_SAMPLE_TVM_HEAP_SIZE
+ ZPL_SAMPLE_APP_STARTUP_DELAY_MS
++ZPL_SAMPLE_SIMPLE_COUNTER_CLOCK
+ ZTEST_FAIL_TEST_  # regex in tests/ztest/fail/CMakeLists.txt
+ ZVFS_EVENTFD_ADD_SIZE_  # Used as an option matching prefix
+ ZVFS_OPEN_ADD_SIZE_  # Used as an option matching prefix
+-- 
+2.54.0
+

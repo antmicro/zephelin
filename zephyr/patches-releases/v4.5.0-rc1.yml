@@ -1,0 +1,290 @@
+# yamllint disable rule:line-length
+patches:
+- author: Maciej Torhan
+  date: '2025-06-13'
+  email: mtorhan@antmicro.com
+  module: dlpack
+  path: dlpack/0001-enable-dlpack.patch
+  sha256sum: 93e743c89d120ef897aae45ef48796dfd324c1aa4c00a6425cb5d4e064525174
+- author: Maciej Torhan
+  date: '2025-11-03'
+  email: mtorhan@antmicro.com
+  module: tvm
+  path: tvm/0001-update-crt_config.patch
+  sha256sum: 81033741bf5647f436fb35e6ac2f394a677f7257ef27d57b361430ab511bbde7
+- author: Maciej Torhan
+  date: '2025-06-13'
+  email: mtorhan@antmicro.com
+  module: tvm
+  path: tvm/0002-graph_executor-ignore-nop.patch
+  sha256sum: 92f90633a2438d91b28608b0f27a51f95bb21493f7af0be02cad4c518f15c383
+- author: Maciej Torhan
+  date: '2025-06-13'
+  email: mtorhan@antmicro.com
+  module: tvm
+  path: tvm/0003-graph_executor-fix-memory-leaks.patch
+  sha256sum: c4f23e6ca64661f06822bacac5f1dae39576bfbd5a79da2dbd3861bd0a641785
+- author: Andrii Chmutov
+  date: '2025-09-11'
+  email: achmutov@antmicro.com
+  module: tvm
+  path: tvm/0004-graph_executor-add-profiler.patch
+  sha256sum: 35fc4926d404dd7883ff5d8c89a57316d3f5082369606905ba1e2deb91aa9594
+- author: Maciej Torhan
+  date: '2025-06-13'
+  email: mtorhan@antmicro.com
+  module: tvm
+  path: tvm/0005-configurable-packed-function-size.patch
+  sha256sum: 6e0d8583aa76514a6435bcb42f1f38a3023c36b2155801cd035a27b58dfe975e
+- author: Eryk Szpotanski
+  date: '2025-06-26'
+  email: eszpotanski@antmicro.com
+  module: tvm
+  path: tvm/0006-graph_executor-fix-nop-duplicating-operations.patch
+  sha256sum: f8ea8a84e90ce320532ff296e42bf52ced3aa3e1fcb7423213b5370f1de0f6a0
+- author: Eryk Szpotanski
+  date: '2025-10-13'
+  email: eszpotanski@antmicro.com
+  module: tvm
+  path: tvm/0007-graph_executor-specify-model-id-for-zpl_inference.patch
+  sha256sum: 848a4463b09154a2c08f7aaeb58141a95ef2d9ef74799335dd76216b90a812f3
+- author: Eryk Szpotanski
+  date: '2025-10-24'
+  email: eszpotanski@antmicro.com
+  module: tvm
+  path: tvm/0008-graph_executor-emit-zpl_inference_exit-before-dumpin.patch
+  sha256sum: ac2674d0fc91cd5bad51e5944d8ef5a95ec5a37306b470ac48d31bea95b60324
+- author: Mikolaj Klikowicz
+  date: '2026-07-06'
+  email: mklikowicz@antmicro.com
+  module: tvm
+  path: tvm/0009-Bump-to-4.4.1.patch
+  sha256sum: 23b6c4a0ab79d443cebe66bd648a2855ea5197566a1532b2ae2931d70f8c0b1b
+- author: Maciej Sobkowski
+  date: '2025-08-01'
+  email: msobkowski@antmicro.com
+  module: zephyr
+  path: zephyr/0001-boards-adi-max78002evkit-add-renode-renode-robot-sup.patch
+  sha256sum: 503cb8fbba6d614eb930c7bb158756d30dd7baf2a93c019f61a65410f1740601
+- author: Maciej Sobkowski
+  date: '2025-08-01'
+  email: msobkowski@antmicro.com
+  module: zephyr
+  path: zephyr/0002-boards-adi-max32690fthr-add-renode-renode-robot-supp.patch
+  sha256sum: a29e6b9d9424858d1aca1cd4721083dc01c21017dff1f162bdb43235b3677318
+- author: Maciej Sobkowski
+  date: '2025-06-06'
+  email: msobkowski@antmicro.com
+  module: zephyr
+  path: zephyr/0003-boards-st-stm32f429i_disc1-renode-renode-robot-suppo.patch
+  sha256sum: fdf55ba8727f272378be66ffc3defc92cc795113ecbcbebac6f39771a460bf51
+- author: Filip Kokosinski
+  date: '2025-10-06'
+  email: fkokosinski@antmicro.com
+  module: zephyr
+  path: zephyr/0004-boards-st-stm32f746g_disco-renode-renode-robot-suppo.patch
+  sha256sum: 7d0bd31f069e4ec02e99111a04bdf3182934415982d7e439807b5eca1415306c
+- author: Maciej Torhan
+  date: '2025-06-27'
+  email: mtorhan@antmicro.com
+  module: zephyr
+  path: zephyr/0005-boards-st-stm32f429i_disc1-add-adc1.patch
+  sha256sum: 8a1550c923c7ae014d900a771dcb354c21d8537f2c96b63b7ff9a439a95dfbbd
+- author: Maciej Sobkowski
+  date: '2025-06-30'
+  email: msobkowski@antmicro.com
+  module: zephyr
+  path: zephyr/0006-modules-enable-tvm.patch
+  sha256sum: 115deda33af7c0a7bf7578a39080e7004e6cc23b35cd2bb525c7aaed9bfc51c7
+- author: Maciej Sobkowski
+  date: '2025-06-30'
+  email: msobkowski@antmicro.com
+  module: zephyr
+  path: zephyr/0007-modules-enable-dlpack.patch
+  sha256sum: 8a387f73e4180de5da83db77412b7d918ae87a149d914f96430b04a489fc4c28
+- author: Andrii Chmutov
+  date: '2025-10-17'
+  email: achmutov@antmicro.com
+  module: zephyr
+  path: zephyr/0008-check_compliance-exclude-kconfig-symbols.patch
+  sha256sum: a66438e92f92e7f4a447732d37d8971bfb2c1b8eff7535eb6fddb402786e3575
+- author: Eryk Szpotanski
+  date: '2025-09-26'
+  email: eszpotanski@antmicro.com
+  module: zephyr
+  path: zephyr/0009-boards-openocd-adi-max32-remove-unsupported-args.patch
+  sha256sum: e2f36a34a1c8a1b2cf584399179a866c2070a5b52bbb9b2177dbd5f5fa81b609
+- author: Mikolaj Klikowicz
+  date: '2025-09-12'
+  email: mklikowicz@antmicro.com
+  module: zephyr
+  path: zephyr/0010-subsys-tracing-ctf-use-packets.patch
+  sha256sum: c325677be6a61ce8cac54f82f3d3d16ad13f8d5b6631726dc590340cd48e1ed4
+- author: Maciej Torhan
+  date: '2025-10-23'
+  email: mtorhan@antmicro.com
+  module: zephyr
+  path: zephyr/0011-subsys-tracing-ctf-add-CPU-ID-to-CTF-events.patch
+  sha256sum: 4e03506bf8d77f270c9dd238aeef9b6ac4624b935c2073ee014fc668cb77e8dd
+- author: Andrii Chmutov
+  date: '2025-12-31'
+  email: achmutov@antmicro.com
+  module: zephyr
+  path: zephyr/0012-tracing-make-CTF-timestamp-function-configurable.patch
+  sha256sum: 510521fcba6c162561536d7491c5cf9a3f94f8d1800d5fbde6b7d7fee7aa095e
+- author: Andrii Chmutov
+  date: '2025-12-17'
+  email: achmutov@antmicro.com
+  module: zephyr
+  path: zephyr/0013-scripts-instrumentation-zaru-use-objdump-from-sdk-fo.patch
+  sha256sum: 716793b1bfc39eee6793765e59d7f7802e60ce7891afd701570c269da7e141a8
+- author: Maciej Sobkowski
+  date: '2025-07-08'
+  email: msobkowski@antmicro.com
+  module: zephyr
+  path: zephyr/0014-instrumentation-make-runtime-configuration-of-trigge.patch
+  sha256sum: 6a07e9dd9696d1e4b05c8de3516f59b49b9f96af763bc6e0bc524c4643f5c387
+- author: Eryk Szpotanski
+  date: '2025-11-05'
+  email: eszpotanski@antmicro.com
+  module: zephyr
+  path: zephyr/0015-instrumentation-Add-config-to-use-the-same-timer-as-.patch
+  sha256sum: 7cc1eba2dbbfb7453758242be20c0737c49c1b3f30d4f5ea1853efa9151cd684
+- author: Jedrzej Czykier
+  date: '2026-03-03'
+  email: jczykier@antmicro.com
+  module: zephyr
+  path: zephyr/0016-boards-Add-timer-for-stm32f429i_disc1.patch
+  sha256sum: 45cda9cf4f1cbc7a6e6ac15101becd6b090dcbd2e01fad8bbe45bcef6e7f1b6c
+- author: Jedrzej Czykier
+  date: '2026-03-03'
+  email: jczykier@antmicro.com
+  module: zephyr
+  path: zephyr/0017-boards-add-resc-for-max32650fthr.patch
+  sha256sum: fd3db78d1b1f31cc2ae8b233ea091ac52de0a322f4d33c5e9efdbb456ed5a1b7
+- author: Jedrzej Czykier
+  date: '2026-03-17'
+  email: jczykier@antmicro.com
+  module: zephyr
+  path: zephyr/0018-boards-add-sysbuild-domain-export.patch
+  sha256sum: 6a74a89094d4ab88aa020e9cd47cc33049fbcdf7f92df48694d38f821a6485a2
+- author: Jedrzej Czykier
+  date: '2026-03-17'
+  email: jczykier@antmicro.com
+  module: zephyr
+  path: zephyr/0019-scripts-ci-check_compliance-Add-test-kconfig-option-.patch
+  sha256sum: 63164126e43dfdf9ff81437c319c44b6e3935cbb580d45f73ca6f71b0c2fb005
+- author: Mikolaj Klikowicz
+  date: '2026-01-16'
+  email: mklikowicz@antmicro.com
+  module: zephyr
+  path: zephyr/0020-instrumentation-Add-tracing-subsystem-transport-back.patch
+  sha256sum: f087271ced5c3346b39e1cf18ae07487f8566f99b0584d892502e5e53a4211b7
+- author: Mikolaj Klikowicz
+  date: '2026-02-10'
+  email: mklikowicz@antmicro.com
+  module: zephyr
+  path: zephyr/0021-scripts-instrumentation-Support-instrumentation-via-.patch
+  sha256sum: 73328b3ea351396b1e8223e635e8070c3d82513c9d8ff962898c89cff92d4bb0
+- author: Mikolaj Klikowicz
+  date: '2026-02-10'
+  email: mklikowicz@antmicro.com
+  module: zephyr
+  path: zephyr/0022-tracing-Add-reboot-magic.patch
+  sha256sum: ffa39f85ec27215665ea43052e8867473aae3d9366907e8c3a3978c34b5760d0
+- author: Mikolaj Klikowicz
+  date: '2026-02-13'
+  email: mklikowicz@antmicro.com
+  module: zephyr
+  path: zephyr/0023-instrumentation-Add-recursive-disable-of-functions.patch
+  sha256sum: 0305bb7156c9b8916fb351f05ded29930111bf9bee0744fd32ce722aa8b2b107
+- author: Mikolaj Klikowicz
+  date: '2026-03-05'
+  email: mklikowicz@antmicro.com
+  module: zephyr
+  path: zephyr/0024-boards-add-support-for-uart_ctf.patch
+  sha256sum: 84d43738b81437d1d5fb54988f873ea04fd5d030c32e892651dbeb3c7e748021
+- author: Eryk Szpotanski
+  date: '2026-03-19'
+  email: eszpotanski@antmicro.com
+  module: zephyr
+  path: zephyr/0025-arch-riscv-irq-fix-missing-header-file.patch
+  sha256sum: 2b7160cb32942f542634815a3fbd4726ad5cceddaf4381e38eb6e07eb6b7bc1a
+- author: Jedrzej Czykier
+  date: '2026-03-31'
+  email: jczykier@antmicro.com
+  module: zephyr
+  path: zephyr/0026-scripts-ci-Add-sample-specific-kconfig-option-to-ign.patch
+  sha256sum: 3b84237b08ea77cc55f210cdfb009e19f63e219379d7d08d21890ee50c13380c
+- author: Mikolaj Klikowicz
+  date: '2026-04-16'
+  email: mklikowicz@antmicro.com
+  module: zephyr
+  path: zephyr/0027-subsys-instrumentation-Fix-instrumentation-triggers-.patch
+  sha256sum: 0b7479e1f8cdf5a58428555f6924a75f6b3a962e9a4fa95ceb528669d623dc09
+- author: Mikolaj Klikowicz
+  date: '2026-05-15'
+  email: mklikowicz@antmicro.com
+  module: zephyr
+  path: zephyr/0028-scripts-ci-check_compliance-update-kconfig-allowlist.patch
+  sha256sum: 84a5ef154d3df3582c7f62a92be50c4e16a29717374ea8191c9950615971ab54
+- author: Mikolaj Klikowicz
+  date: '2026-05-18'
+  email: mklikowicz@antmicro.com
+  module: zephyr
+  path: zephyr/0029-instrumentation-Remove-printk-from-recursive-exclusi.patch
+  sha256sum: f8a26fe598f38bc35490a5f3dc2369708b6cdcd4859f0e3eec67a62067291930
+- author: Mikolaj Klikowicz
+  date: '2026-07-06'
+  email: mklikowicz@antmicro.com
+  module: zephyr
+  path: zephyr/0030-Bump-to-4.4.1.patch
+  sha256sum: c0e420de5e8c9e2a8a26a2e763010380b0faffc156cd1d395d77dc3964741d75
+- author: Grzegorz Latosinski
+  date: '2026-08-27'
+  email: glatosinski@antmicro.com
+  module: zephyr
+  path: zephyr/0031-scripts-ci-check_compliance.py-Added-skipping-symlin.patch
+  sha256sum: 44ab9a63d59b2fb3acad49dbbd231a8f0b6bb55b6de06573e8f81dd50a64eb86
+- author: Jan Bylicki
+  date: '2026-08-27'
+  email: jbylicki@antmicro.com
+  module: zephyr
+  path: zephyr/0032-tracing-usb-Add-double-buffering-for-pipelined-trans.patch
+  sha256sum: 2936327cace3e6dbceb95430a473eed9ade2e2be3dab395fa745f88941b76543
+- author: Maciej Torhan
+  date: '2025-06-04'
+  email: mtorhan@antmicro.com
+  module: tflite-micro
+  path: tflite-micro/0001-pass-subgraph-and-op-idx-to-profiler.patch
+  sha256sum: 8578e0dc7185afc462ca63649ff1f8567cc0886f9bbd351e8e1efff8b807902f
+- author: Andrii Chmutov
+  date: '2025-09-10'
+  email: achmutov@antmicro.com
+  module: tflite-micro
+  path: tflite-micro/0002-embed-custom-profiler.patch
+  sha256sum: 6d4282e27c84ccc3cf94215210e4f931c5eb1442ca1f3b6eb0a49e4276e6e45e
+- author: Eryk Szpotanski
+  date: '2025-10-08'
+  email: eszpotanski@antmicro.com
+  module: tflite-micro
+  path: tflite-micro/0003-report-model-address-in-zpl_inference-events.patch
+  sha256sum: 40d3449a2017301e92b437a9c5e4b2428beaaefbd8039c6c9c7891a59654c6f6
+- author: Eryk Szpotanski
+  date: '2025-10-24'
+  email: eszpotanski@antmicro.com
+  module: tflite-micro
+  path: tflite-micro/0004-emit-zpl_inference_exit-before-dumping-events-from-i.patch
+  sha256sum: c7c9f6217552ab636994587bb90769ceca0b5e7a909305a25502fbb1b8bbad30
+- author: Eryk Szpotanski
+  date: '2025-10-31'
+  email: eszpotanski@antmicro.com
+  module: tflite-micro
+  path: tflite-micro/0005-disable-instrumentation-of-custom-methods-based-on-c.patch
+  sha256sum: 27a2a83d2649787f08d3b2aaffcde94148145bb99af4617140130da728c56e45
+- author: Mikolaj Klikowicz
+  date: '2026-07-06'
+  email: mklikowicz@antmicro.com
+  module: tflite-micro
+  path: tflite-micro/0006-Bump-to-4.4.1.patch
+  sha256sum: f7c1ed58e0bbb7d9d7607c2ae8b47d6404df53421b3da6404535f28ca6fe1399

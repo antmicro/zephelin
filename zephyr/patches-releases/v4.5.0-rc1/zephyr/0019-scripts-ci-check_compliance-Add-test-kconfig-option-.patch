@@ -1,0 +1,26 @@
+From 82c52425e3a0fc5360f364319a39d97cb4b06faf Mon Sep 17 00:00:00 2001
+From: Jedrzej Czykier <jczykier@antmicro.com>
+Date: Tue, 17 Mar 2026 10:10:57 +0100
+Subject: [PATCH 19/32] scripts: ci: check_compliance: Add test kconfig option
+ to igonred keywords
+
+Signed-off-by: Jedrzej Czykier <jczykier@antmicro.com>
+---
+ scripts/ci/undef_kconfig_allowlist.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/scripts/ci/undef_kconfig_allowlist.txt b/scripts/ci/undef_kconfig_allowlist.txt
+index 91c5ab88067..7e1ab3408b0 100644
+--- a/scripts/ci/undef_kconfig_allowlist.txt
++++ b/scripts/ci/undef_kconfig_allowlist.txt
+@@ -184,6 +184,7 @@ ZPL_SAMPLE_TFLM_MODEL
+ ZPL_SAMPLE_TFLM_BUFFER_SIZE
+ ZPL_SAMPLE_TVM_QUANTIZED_MODEL
+ ZPL_SAMPLE_TVM_HEAP_SIZE
++ZPL_SAMPLE_APP_STARTUP_DELAY_MS
+ ZTEST_FAIL_TEST_  # regex in tests/ztest/fail/CMakeLists.txt
+ ZVFS_EVENTFD_ADD_SIZE_  # Used as an option matching prefix
+ ZVFS_OPEN_ADD_SIZE_  # Used as an option matching prefix
+-- 
+2.54.0
+

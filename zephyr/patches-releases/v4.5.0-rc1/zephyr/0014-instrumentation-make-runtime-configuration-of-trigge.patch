@@ -1,0 +1,31 @@
+From af020486d7bd899fed2e01ea8e8fc7d85ca09329 Mon Sep 17 00:00:00 2001
+From: Maciej Sobkowski <msobkowski@antmicro.com>
+Date: Tue, 8 Jul 2025 16:36:13 +0200
+Subject: [PATCH 14/32] instrumentation: make runtime configuration of
+ trigger/stopper functions optional
+
+This makes using instrumentation much easier with any sample/board
+combination much easier, as it eliminates the need to define a custom
+dt overlay. Trigger/stopper functions need to be configured at build time.
+
+Signed-off-by: Maciej Sobkowski <msobkowski@antmicro.com>
+---
+ scripts/instrumentation/zaru.py | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/scripts/instrumentation/zaru.py b/scripts/instrumentation/zaru.py
+index 579f3ff49e3..b43e9168821 100755
+--- a/scripts/instrumentation/zaru.py
++++ b/scripts/instrumentation/zaru.py
+@@ -137,8 +137,6 @@ def get_symbols_from_elf(elf_file, verbose=False):
+     if verbose:
+         print(f"Reading symbols from '{pathlib.Path(elf_file).resolve()}'.")
+ 
+-    lines = output.split("\n")
+-    r = re.compile(PATTERN)
+     # dict: {addr: symbol}
+     addr_to_symbol = {}
+ 
+-- 
+2.54.0
+

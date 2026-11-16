@@ -1,0 +1,94 @@
+From e35ca6c82baad580f3c85399ca1abc7a8dec1138 Mon Sep 17 00:00:00 2001
+From: Mikolaj Klikowicz <mklikowicz@antmicro.com>
+Date: Tue, 10 Feb 2026 17:02:38 +0100
+Subject: [PATCH 22/32] tracing: Add reboot magic
+
+This commit adds an event triggered immediately after initialization of
+tracing subsystem to detect when Zephyr is reinitialized after reboot.
+
+Signed-off-by: Mikolaj Klikowicz <mklikowicz@antmicro.com>
+---
+ subsys/tracing/ctf/tsdl/metadata | 17 +++++++++++++++++
+ subsys/tracing/tracing_core.c    | 24 ++++++++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+
+diff --git a/subsys/tracing/ctf/tsdl/metadata b/subsys/tracing/ctf/tsdl/metadata
+index a057278b3b3..995c5a0b192 100644
+--- a/subsys/tracing/ctf/tsdl/metadata
++++ b/subsys/tracing/ctf/tsdl/metadata
+@@ -4150,6 +4150,23 @@ event {
+ 	};
+ };
+ 
++stream {
++	id = 3;
++	event.header := struct event_header;
++	packet.context := struct {
++		uint16_t packet_size;
++	};
++};
++
++event {
++	stream_id = 3;
++	name = event_reboot;
++	id = 0x01;
++	fields := struct {
++		uint64_t magic;
++	};
++};
++
+ typealias integer { size = 5; signed = false; } := uint5_t;
+ typealias integer { size = 1; signed = false; } := uint1_t;
+ typealias integer { size = 2; signed = false; } := uint2_t;
+diff --git a/subsys/tracing/tracing_core.c b/subsys/tracing/tracing_core.c
+index fca58ccfe78..a76ffaea917 100644
+--- a/subsys/tracing/tracing_core.c
++++ b/subsys/tracing/tracing_core.c
+@@ -50,6 +50,9 @@ struct k_spinlock tracing_lock;
+ static struct tracing_backend *primary_backend;
+ static bool multiple_backends;
+ 
++#define MAGIC_EVENT_STREAM_ID 3
++#define MAGIC_EVENT_CONSTANT  3972516962115860257ULL
++
+ #ifdef CONFIG_TRACING_ASYNC
+ #define TRACING_THREAD_NAME "tracing_thread"
+ 
+@@ -97,6 +100,26 @@ void tracing_set_enabled(bool enable)
+ 	tracing_set_state(enable ? TRACING_ENABLE : TRACING_DISABLE);
+ }
+ 
++static void tracing_reboot_magic(void)
++{
++#ifdef CONFIG_TRACING_CTF
++	struct __packed {
++		uint16_t stream_id;
++		uint16_t packet_size;
++		uint64_t timestamp;
++		uint16_t type;
++		uint64_t magic;
++	} magic_event;
++
++	magic_event.stream_id = MAGIC_EVENT_STREAM_ID;
++	magic_event.packet_size = sizeof(magic_event) * 8;
++	magic_event.timestamp = 0;
++	magic_event.type = 1;
++	magic_event.magic = MAGIC_EVENT_CONSTANT;
++	tracing_buffer_handle((uint8_t *)&magic_event, sizeof(magic_event));
++#endif
++}
++
+ static int tracing_init(void)
+ {
+ 	tracing_buffer_init();
+@@ -131,6 +154,7 @@ static int tracing_init(void)
+ 	} else {
+ 		tracing_set_state(TRACING_ENABLE);
+ 	}
++	tracing_reboot_magic();
+ 
+ #ifdef CONFIG_TRACING_ASYNC
+ 	k_timer_init(&tracing_thread_timer,
+-- 
+2.54.0
+

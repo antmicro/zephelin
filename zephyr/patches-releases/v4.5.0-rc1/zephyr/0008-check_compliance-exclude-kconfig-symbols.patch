@@ -1,0 +1,28 @@
+From f7121d462e5c0504de34476f4cff94a873e26ef9 Mon Sep 17 00:00:00 2001
+From: Andrii Chmutov <achmutov@antmicro.com>
+Date: Fri, 17 Oct 2025 15:00:19 +0200
+Subject: [PATCH 08/32] check_compliance: exclude kconfig symbols
+
+---
+ scripts/ci/undef_kconfig_allowlist.txt | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/scripts/ci/undef_kconfig_allowlist.txt b/scripts/ci/undef_kconfig_allowlist.txt
+index 2219c556316..91c5ab88067 100644
+--- a/scripts/ci/undef_kconfig_allowlist.txt
++++ b/scripts/ci/undef_kconfig_allowlist.txt
+@@ -179,6 +179,11 @@ USB_CONSOLE
+ USE_STDC_
+ WHATEVER
+ ZEPHYR_TRY_MASS_ERASE  # MCUBoot setting described in sysbuild documentation
++ZPL_SAMPLE_RUNTIME_CONF_PROFILING
++ZPL_SAMPLE_TFLM_MODEL
++ZPL_SAMPLE_TFLM_BUFFER_SIZE
++ZPL_SAMPLE_TVM_QUANTIZED_MODEL
++ZPL_SAMPLE_TVM_HEAP_SIZE
+ ZTEST_FAIL_TEST_  # regex in tests/ztest/fail/CMakeLists.txt
+ ZVFS_EVENTFD_ADD_SIZE_  # Used as an option matching prefix
+ ZVFS_OPEN_ADD_SIZE_  # Used as an option matching prefix
+-- 
+2.54.0
+
