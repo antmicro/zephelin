@@ -1,0 +1,29 @@
+From 2352a1a72dc5b01d128e1562b30bbe0ebfd8256b Mon Sep 17 00:00:00 2001
+From: Grzegorz Latosinski <glatosinski@antmicro.com>
+Date: Tue, 17 Nov 2026 02:24:30 +0100
+Subject: [PATCH 34/34] scripts: twister: Do not run robot tests on QEMU
+
+Zephyr v4.5 added running Robot Framework tests on QEMU with its own
+keyword set. Zephelin robot suites rely on Renode keywords, so keep
+skipping robot tests on QEMU platforms, as in earlier releases.
+
+Signed-off-by: Grzegorz Latosinski <glatosinski@antmicro.com>
+---
+ scripts/pylib/twister/twisterlib/testplan.py | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/scripts/pylib/twister/twisterlib/testplan.py b/scripts/pylib/twister/twisterlib/testplan.py
+index 362f26c8f8f..9743d53416c 100755
+--- a/scripts/pylib/twister/twisterlib/testplan.py
++++ b/scripts/pylib/twister/twisterlib/testplan.py
+@@ -1154,7 +1154,6 @@ class TestPlan:
+                     robot_targets = [
+                         'renode',
+                         'native',
+-                        'qemu'
+                     ]
+                     if ts.harness == 'robot' and not (sim and sim.name in robot_targets):
+                         instance.add_filter(
+-- 
+2.54.0
+

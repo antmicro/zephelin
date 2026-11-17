@@ -258,6 +258,12 @@ patches:
   module: zephyr
   path: zephyr/0033-tracing-ctf-Move-event-IDs-added-in-v4.5-past-the-Ze.patch
   sha256sum: cb51faf2aa683f26bc1f60934c776ed713302d9dbb77e39443a5b00faf8d1a05
+- author: Grzegorz Latosinski
+  date: '2026-11-17'
+  email: glatosinski@antmicro.com
+  module: zephyr
+  path: zephyr/0034-scripts-twister-Do-not-run-robot-tests-on-QEMU.patch
+  sha256sum: f4451e8227b42907c48d80624faf8e5fe4bac88028b13b592d0426e2f46b5566
 - author: Maciej Torhan
   date: '2025-06-04'
   email: mtorhan@antmicro.com
