@@ -13,5 +13,14 @@
 
 &adc1 {
 	status="okay";
+};
+
+/*
+ * Since Zephyr v4.5 the prescaler belongs to the ADC common parent node
+ * (adc123_common), which took over the adc1 address. Refer to it by path
+ * so the overlay works with both layouts.
+ */
+&{/soc/adc@40012000} {
+	status="okay";
 	st,adc-prescaler=<0x4>;
 };
