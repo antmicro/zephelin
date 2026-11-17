@@ -2,6 +2,12 @@
 ${MEMORY_ADDRESS}       0[xX][0-9a-fA-F]+
 
 *** Keywords ***
+Wait For Counter
+	[Arguments]		${value}
+	# Shell echo of the config commands shares the UART with the traces and
+	# may get interleaved with the start of the next trace line
+	Wait For Line On Uart	counter (${value}; 0)
+
 Wait For Memory Event On Uart
 	Wait For Line On Uart	zpl_memory_event stack \\(${MEMORY_ADDRESS}\\) \\d+B \\d+B ${MEMORY_ADDRESS}     treatAsRegex=true
 	Wait For Line On Uart	zpl_memory_event heap \\(${MEMORY_ADDRESS}\\) \\d+B \\d+B ${MEMORY_ADDRESS}      treatAsRegex=true
@@ -11,15 +17,15 @@ Wait For Memory Event On Uart
 Test Runtime Config
 	Wait For Line On Uart  Booting Zephyr OS
 	Change Memory Usage Config  disable
-	Wait For Line On Uart	zpl_named_event: counter (5; 0)
-	Wait For Line On Uart	zpl_named_event: counter (4; 0)
+	Wait For Counter	5
+	Wait For Counter	4
 	Change Memory Usage Config  enable
-	Wait For Line On Uart	zpl_named_event: counter (3; 0)
+	Wait For Counter	3
 	Wait For Memory Event On Uart
-	Wait For Line On Uart	zpl_named_event: counter (2; 0)
+	Wait For Counter	2
 	Change Memory Usage Config  disable
-	Wait For Line On Uart	zpl_named_event: counter (1; 0)
-	Wait For Line On Uart	zpl_named_event: counter (0; 0)
+	Wait For Counter	1
+	Wait For Counter	0
 	Run Keyword And Expect Error  *Terminal tester failed*  Wait For Line On Uart  zpl_memory_event  timeout=2
 	Change Memory Usage Config  disable
 	Change Memory Usage Config  disable
