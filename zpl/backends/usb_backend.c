@@ -8,6 +8,7 @@
 #include <zephyr/device.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/usb/usbd.h>
+#include <zephyr/version.h>
 
 #ifdef CONFIG_USBD_BOS_SUPPORT
 #include <zephyr/usb/msos_desc.h>
@@ -83,6 +84,30 @@ static const struct tracing_bos_msosv2_descriptor tracing_bos_msosv2_desc = {
 	},
 };
 
+#if ZEPHYR_VERSION_CODE >= ZEPHYR_VERSION(4, 5, 0)
+/* Since Zephyr v4.5 the handler allocates the data IN buffer and returns it */
+static struct net_buf *tracing_msosv2_to_host(const struct usbd_context *const ctx,
+					      const struct usb_setup_packet *const setup)
+{
+	struct net_buf *buf;
+	size_t len;
+
+	if (setup->bRequest != ZPL_MSOS_VENDOR_CODE ||
+	    setup->wIndex != MS_OS_20_DESCRIPTOR_INDEX) {
+		return NULL;
+	}
+
+	len = MIN(setup->wLength, sizeof(tracing_msosv2_desc));
+	buf = usbd_ep_ctrl_data_in_alloc(ctx, len);
+	if (buf == NULL) {
+		return NULL;
+	}
+
+	net_buf_add_mem(buf, &tracing_msosv2_desc, len);
+
+	return buf;
+}
+#else
 static int tracing_msosv2_to_host(const struct usbd_context *const ctx,
 				  const struct usb_setup_packet *const setup,
 				  struct net_buf *const buf)
@@ -99,6 +124,7 @@ static int tracing_msosv2_to_host(const struct usbd_context *const ctx,
 
 	return 0;
 }
+#endif
 
 USBD_DESC_BOS_VREQ_DEFINE(tracing_bos_vreq_msosv2,
 			  sizeof(tracing_bos_msosv2_desc), &tracing_bos_msosv2_desc,
