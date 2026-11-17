@@ -1,7 +1,7 @@
-From 0e573ce31aacc686b17a6653e9e5138bb52cceb7 Mon Sep 17 00:00:00 2001
+From 00aa00223b1628bb9a6313bbc6f7f7a5c0fcf344 Mon Sep 17 00:00:00 2001
 From: Mikolaj Klikowicz <mklikowicz@antmicro.com>
 Date: Mon, 6 Jul 2026 18:07:09 +0200
-Subject: [PATCH 30/32] Bump to 4.4.1
+Subject: [PATCH 30/33] Bump to 4.4.1
 
 Signed-off-by: Mikolaj Klikowicz <mklikowicz@antmicro.com>
 ---
@@ -248,7 +248,7 @@ index e7c9f803166..c55c2589d1b 100644
 +
 +// st,stm32f7 overlay
 diff --git a/scripts/instrumentation/zaru.py b/scripts/instrumentation/zaru.py
-index 84ae3339cf5..456501771b9 100755
+index a7ba4096faf..5b3f8f9a4bb 100755
 --- a/scripts/instrumentation/zaru.py
 +++ b/scripts/instrumentation/zaru.py
 @@ -153,7 +153,7 @@ def get_symbols_from_elf(elf_file, verbose=False):

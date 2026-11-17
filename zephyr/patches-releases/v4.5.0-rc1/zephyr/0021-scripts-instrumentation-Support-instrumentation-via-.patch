@@ -1,7 +1,7 @@
-From 5b5ccf28bf7157dc675fd889ae32e9c9214387f4 Mon Sep 17 00:00:00 2001
+From b034c8f1194cb66887a256266ef6d3f6497876a7 Mon Sep 17 00:00:00 2001
 From: Mikolaj Klikowicz <mklikowicz@antmicro.com>
 Date: Tue, 10 Feb 2026 15:09:40 +0100
-Subject: [PATCH 21/32] scripts: instrumentation: Support
+Subject: [PATCH 21/33] scripts: instrumentation: Support
  instrumentation-via-tracing in zaru
 
 Update zaru to support receiving instrumentation events when using the
@@ -9,11 +9,11 @@ tracing transport.
 
 Signed-off-by: Mikolaj Klikowicz <mklikowicz@antmicro.com>
 ---
- scripts/instrumentation/zaru.py | 239 ++++++++++++++++++++------------
- 1 file changed, 150 insertions(+), 89 deletions(-)
+ scripts/instrumentation/zaru.py | 295 ++++++++++++++++----------------
+ 1 file changed, 150 insertions(+), 145 deletions(-)
 
 diff --git a/scripts/instrumentation/zaru.py b/scripts/instrumentation/zaru.py
-index b43e9168821..84ae3339cf5 100755
+index b43e9168821..a7ba4096faf 100755
 --- a/scripts/instrumentation/zaru.py
 +++ b/scripts/instrumentation/zaru.py
 @@ -8,6 +8,7 @@
@@ -358,7 +358,70 @@ index b43e9168821..84ae3339cf5 100755
          tid = int(tid, 0)
  
          # Set phase type according with the Event
-@@ -919,7 +946,7 @@ def export_to_trace_event_format(args, tmpdir, elf, output_filename, demangle, v
+@@ -784,62 +811,6 @@ def get_traces_in_trace_event_format(tmpdir, elf, demangle, verbose=False):
+             ph = "B"  # Event Begin
+         elif event_type == "exit":
+             ph = "E"  # Event End
+-        elif event_type == "switched_out":
+-            # Mimic a ftrace sched_switch event out of a pair of switched
+-            # out / switched in events in Zephyr.
+-
+-            # Trace Event Format time unit is different from ftrace time
+-            # unit in sched switch event, so 1 time unit in Trace Event
+-            # Format is actually 1/10^6 time units in ftrace event. Since,
+-            # to correctly display events in Perfetto, it's necessary to
+-            # show the same time scale for ftrace events and other events,
+-            # convert the ftrace time accordingly.
+-            ftrace_ts = int(ts) / (10**6)
+-            sched_ts = f"{ftrace_ts:.6f}"
+-
+-            sched_cpu = f"{int(cpu):03d}"
+-
+-            # See ftrace https://github.com/google/perfetto/blob/master/docs/data-sources/cpu-scheduling.md
+-            # doc for details on the thread states.
+-            system_trace_switched_out_event = (
+-                f"{tn}-{tid} ({tid}) [{sched_cpu}] .... {sched_ts}: sched_switch: "
+-                f"prev_comm={tn} prev_pid={tid} prev_prio=0 prev_state=T ==> "
+-            )
+-
+-            next_trace = next(ge, None)
+-            if not next_trace:
+-                print(
+-                    Fore.RED + "Warning: A switched in event is expected after a switched out! "
+-                    "Skipping sched switch event." + Fore.RESET
+-                )
+-                continue
+-
+-            next_event_type, _, next_tid, _, _, next_ts, next_tn = next_trace.values()
+-            assert next_event_type == "switched_in", (
+-                "A switched in event is expected after a switched out!"
+-            )
+-
+-            # See comment above on 'tid'.
+-            next_tid = int(next_tid, 0)
+-            next_tid = next_tid & 0xFFFF
+-
+-            ftrace_ts = int(next_ts) / (10**6)
+-
+-            system_trace_switched_in_event = (
+-                f"next_comm={next_tn} next_pid={next_tid} next_prio=0\n"
+-            )
+-
+-            system_trace_switch_event = (
+-                system_trace_switched_out_event + system_trace_switched_in_event
+-            )
+-
+-            if verbose:
+-                # Remove \n at the end of line just for sake of showing it
+-                # better in log.
+-                print(Fore.YELLOW + system_trace_switch_event.strip() + Fore.RESET)
+-
+-            system_trace_events.append(system_trace_switch_event)
+-
+         else:  # Ignore other type of traces.
+             continue
+ 
+@@ -919,7 +890,7 @@ def export_to_trace_event_format(args, tmpdir, elf, output_filename, demangle, v
      return events_len
  
  
@@ -367,7 +430,7 @@ index b43e9168821..84ae3339cf5 100755
      """Get profile info from target and print it.
  
      This function uses 'port' to get the binary stream from target and 'elf'
-@@ -928,7 +955,8 @@ def get_and_print_profile(args, port, elf, n, verbose=False):
+@@ -928,7 +899,8 @@ def get_and_print_profile(args, port, elf, n, verbose=False):
      'metadata', using library babeltrece2.
      """
  
@@ -377,7 +440,7 @@ index b43e9168821..84ae3339cf5 100755
  
      # See comment above in get_and_print_trace() about CTF and babeltrace2
      # caveats.
-@@ -1003,17 +1031,38 @@ def get_and_print_profile(args, port, elf, n, verbose=False):
+@@ -1003,17 +975,38 @@ def get_and_print_profile(args, port, elf, n, verbose=False):
          return len(profiles)
  
  
@@ -420,7 +483,7 @@ index b43e9168821..84ae3339cf5 100755
  
      if not status:
          print("Failed while trying to get status! Check target.")
-@@ -1029,17 +1078,20 @@ def status(args):
+@@ -1029,17 +1022,20 @@ def status(args):
  
  
  def trace(args):
@@ -444,7 +507,7 @@ index b43e9168821..84ae3339cf5 100755
  
          if addr["trigger"]:
              func_name = symbols.get(addr["trigger"], None)
-@@ -1072,11 +1124,13 @@ def trace(args):
+@@ -1072,11 +1068,13 @@ def trace(args):
          args.stopper = args.couple
  
      if args.trigger or args.stopper:
@@ -461,7 +524,7 @@ index b43e9168821..84ae3339cf5 100755
              )
              sys.exit(1)
  
-@@ -1090,7 +1144,7 @@ def trace(args):
+@@ -1090,7 +1088,7 @@ def trace(args):
                  sys.exit(2)
              else:
                  address = symbol_to_addr[args.trigger]
@@ -470,7 +533,7 @@ index b43e9168821..84ae3339cf5 100755
                      print("Failed to set new trigger address! Check target.")
                      sys.exit(2)
                  else:
-@@ -1108,7 +1162,7 @@ def trace(args):
+@@ -1108,7 +1106,7 @@ def trace(args):
                  sys.exit(2)
              else:
                  address = symbol_to_addr[args.stopper]
@@ -479,7 +542,7 @@ index b43e9168821..84ae3339cf5 100755
                      print("Failed to set new stopper address! Check target.")
                      sys.exit(2)
                  else:
-@@ -1120,15 +1174,14 @@ def trace(args):
+@@ -1120,15 +1118,14 @@ def trace(args):
                              f"at address 0x{address}."
                          )
  
@@ -498,7 +561,7 @@ index b43e9168821..84ae3339cf5 100755
  
      # babeltrace2 and CTF 1.8 specification is a tad odd in the sense that
      # TraceCollectionMessageIterator() only allows a directory to be specified, which must contain a
-@@ -1165,7 +1218,7 @@ def trace(args):
+@@ -1165,7 +1162,7 @@ def trace(args):
  
  
  def profile(args):
@@ -507,7 +570,7 @@ index b43e9168821..84ae3339cf5 100755
  
      status = get_target_status(sport, args.verbose)
      if not status['profile']:
-@@ -1177,7 +1230,7 @@ def profile(args):
+@@ -1177,7 +1174,7 @@ def profile(args):
          sys.exit(1)
  
      elf_file = get_elf_file(args, args.verbose)
@@ -516,7 +579,7 @@ index b43e9168821..84ae3339cf5 100755
      if num_profiles == 0:
          print_message_on_empty_buffer("profile")
  
-@@ -1206,6 +1259,11 @@ if __name__ == "__main__":
+@@ -1206,6 +1203,11 @@ if __name__ == "__main__":
          default=SERIAL,
          help=f"defaults to '{SERIAL}'. It can be also a TCP/IP port, e.g 'socket://localhost:4321'.",
      )
@@ -528,7 +591,7 @@ index b43e9168821..84ae3339cf5 100755
      parser.add_argument(
          "--build-dir",
          help=f"build dir where flashed {ELF} is. If not given zaru will try to guess it.",
-@@ -1213,6 +1271,9 @@ if __name__ == "__main__":
+@@ -1213,6 +1215,9 @@ if __name__ == "__main__":
  
      subparsers = parser.add_subparsers(required=True)
  

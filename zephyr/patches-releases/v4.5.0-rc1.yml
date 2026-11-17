@@ -185,7 +185,7 @@ patches:
   email: mklikowicz@antmicro.com
   module: zephyr
   path: zephyr/0021-scripts-instrumentation-Support-instrumentation-via-.patch
-  sha256sum: 73328b3ea351396b1e8223e635e8070c3d82513c9d8ff962898c89cff92d4bb0
+  sha256sum: 9c4b8f5a34b7a241152accebcb454ec5084d2efedacf95c29f0af472b79aa0a8
 - author: Mikolaj Klikowicz
   date: '2026-02-10'
   email: mklikowicz@antmicro.com
@@ -239,7 +239,7 @@ patches:
   email: mklikowicz@antmicro.com
   module: zephyr
   path: zephyr/0030-Bump-to-4.4.1.patch
-  sha256sum: c0e420de5e8c9e2a8a26a2e763010380b0faffc156cd1d395d77dc3964741d75
+  sha256sum: 3b8d1634278b4055defbdbf0a1c6e36e9b857842cd2b27439b13ffe78597ee51
 - author: Grzegorz Latosinski
   date: '2026-08-27'
   email: glatosinski@antmicro.com
