@@ -1,0 +1,31 @@
+From 6e206ad9878573a1316ddc6baaa80f695e56579b Mon Sep 17 00:00:00 2001
+From: Grzegorz Latosinski <glatosinski@antmicro.com>
+Date: Tue, 17 Nov 2026 03:13:32 +0100
+Subject: [PATCH 35/35] boards: adi: max78002evkit: Stub instruction cache in
+ Renode platform
+
+Zephyr v4.5 enables the MAX32 instruction cache controller at boot and
+waits for its ready bit. The Renode platform does not model ICC0, so
+the firmware hung before starting. Tag the ICC0 control register as
+always ready, as already done for max32690fthr and max32650fthr.
+
+Signed-off-by: Grzegorz Latosinski <glatosinski@antmicro.com>
+---
+ boards/adi/max78002evkit/support/hello_world.repl | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/boards/adi/max78002evkit/support/hello_world.repl b/boards/adi/max78002evkit/support/hello_world.repl
+index 564e7f87966..8f3fda4e7e4 100644
+--- a/boards/adi/max78002evkit/support/hello_world.repl
++++ b/boards/adi/max78002evkit/support/hello_world.repl
+@@ -25,6 +25,7 @@ sysbus:
+         Tag <0x40006000 0x400> "rtc_counter"
+         Tag <0x40006400 0x400> "wut0"
+         Tag <0x40029000 0x400> "flc0"
++        Tag <0x4002A100 0x4> "ICC_ctrl" 0xffffffff
+         Tag <0x40080800 0x400> "wdt1"
+         Tag <0x40080c00 0x400> "lptimer0"
+         Tag <0x40081000 0x400> "lptimer1"
+-- 
+2.54.0
+

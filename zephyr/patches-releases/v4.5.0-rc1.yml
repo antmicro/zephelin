@@ -264,6 +264,12 @@ patches:
   module: zephyr
   path: zephyr/0034-scripts-twister-Do-not-run-robot-tests-on-QEMU.patch
   sha256sum: f4451e8227b42907c48d80624faf8e5fe4bac88028b13b592d0426e2f46b5566
+- author: Grzegorz Latosinski
+  date: '2026-11-17'
+  email: glatosinski@antmicro.com
+  module: zephyr
+  path: zephyr/0035-boards-adi-max78002evkit-Stub-instruction-cache-in-R.patch
+  sha256sum: a0d584a14d3a585511160e1b574932108499c1f760d810fa7e2c122dc07eb9e9
 - author: Maciej Torhan
   date: '2025-06-04'
   email: mtorhan@antmicro.com
